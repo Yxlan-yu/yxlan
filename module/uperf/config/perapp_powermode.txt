@@ -1,0 +1,25 @@
+# 分应用性能模式配置（定制版：默认改balance省电）
+# Per-app dynamic power mode rule
+# '-' means offscreen rule
+# '*' means default rule
+# 金铲铲之战 com.tencent.jkchess 已单列 performance，勿依赖默认规则
+
+com.tencent.jkchess performance
+com.tencent.tmgp.sgame performance
+com.miHoYo.Yuanshen performance
+com.tencent.tmgp.pubgmhd performance
+com.miHoYo.bh3.bilibili performance
+com.miHoYo.enterprise.NGHSoD performance
+com.miHoYo.ys.bilibili performance
+com.tencent.lolm performance
+com.netease.wotb performance
+com.tencent.tmgp.speedmobile performance
+com.tencent.KiHan performance
+fi.twomenandadog.zombiecatchers performance
+com.garena.game.kgtw performance
+com.tencent.ig performance
+com.supercell.brawlstars performance
+com.ioncannon.cpuburn.gpugflops fast
+com.primatelabs.geekbench5 fast
+- powersave
+* balance

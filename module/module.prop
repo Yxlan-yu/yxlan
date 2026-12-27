@@ -1,0 +1,6 @@
+id=yxlan
+name=Yxlan整合模块
+version=v1.2
+versionCode=3
+author=Yxlan-yu
+description=ADB 无线端口、充电加速、Shizuku 常驻守护、显示时序修复、内存释放与分身切换、Uperf Game Turbo
