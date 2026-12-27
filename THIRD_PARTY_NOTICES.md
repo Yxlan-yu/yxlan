@@ -18,6 +18,6 @@
 
 - `kit/src/main/java/com/zeroui/kit/effect` 中带 `compose-miuix-ui contributors` 版权头的文件，来自 Miuix。
 - `kit/src/main/java/com/zeroui/kit/glass` 中的液态玻璃控件与手势动画，基于 AndroidLiquidGlass 示例。
-- `app/src/main/res/drawable/ic_launcher_*` 与 `ic_logo.xml` 中的 `Yxlan` 字标，取自 Fredoka 可变字体（wght 700、wdth 80）的矢量轮廓，Fredoka © The Fredoka Project Authors，SIL Open Font License 1.1（https://github.com/hafontia/Fredoka）。
+- `app/src/main/res/drawable-*/ic_launcher_*.png` 与 `ic_logo.xml` 为项目自有图标素材。
 
 许可证全文：https://www.apache.org/licenses/LICENSE-2.0

@@ -7,7 +7,7 @@ mkdir -p /data/adb/adbport /data/adb/turbo-charge 2>/dev/null
 # 1) ADB 无线端口管理（内部会等开机完成、设置端口并启动掉线监控）
 nohup sh "$MODDIR/adbport/service.sh" >/dev/null 2>&1 &
 
-# 2) 充电加速（内部会等开机动画结束并启动 Rust 服务 + 8080 WebUI）
+# 2) 充电加速（内部会等开机动画结束并启动 Rust 守护与本地 API 服务）
 nohup sh "$MODDIR/charge/service.sh" >/dev/null 2>&1 &
 
 # 3) Shizuku 常驻守护（service.sh 会自行 setsid 脱离）

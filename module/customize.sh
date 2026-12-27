@@ -18,7 +18,7 @@ for f in "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" "$MODPATH/boot-complet
          "$MODPATH/uperf/service.sh" "$MODPATH/uperf/script/"*.sh; do
   [ -f "$f" ] && set_perm "$f" 0 0 0755
 done
-for b in "$MODPATH/webroot/bridge" "$MODPATH/adbport/adbportd" \
+for b in "$MODPATH/charge/bridge" "$MODPATH/adbport/adbportd" \
          "$MODPATH/charge/turbo-charge" "$MODPATH/display_fix/display_fixd" \
          "$MODPATH/shizuku/shizukud" "$MODPATH/mem/uperf-mem" \
          "$MODPATH/uperf/bin/uperf" "$MODPATH/uperf/bin/busybox/busybox"; do
