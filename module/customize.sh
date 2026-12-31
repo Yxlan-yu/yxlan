@@ -18,12 +18,58 @@ for f in "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" "$MODPATH/boot-complet
          "$MODPATH/uperf/service.sh" "$MODPATH/uperf/script/"*.sh; do
   [ -f "$f" ] && set_perm "$f" 0 0 0755
 done
-for b in "$MODPATH/charge/bridge" "$MODPATH/adbport/adbportd" \
+for b in "$MODPATH/yxlan-ctl" "$MODPATH/adbport/adbportd" \
          "$MODPATH/charge/turbo-charge" "$MODPATH/display_fix/display_fixd" \
          "$MODPATH/shizuku/shizukud" "$MODPATH/mem/uperf-mem" \
          "$MODPATH/uperf/bin/uperf" "$MODPATH/uperf/bin/busybox/busybox"; do
   [ -f "$b" ] && set_perm "$b" 0 0 0755
 done
+
+# 读取一次音量键：音量+=0，音量-=1，20 秒无操作=2
+vol_key() {
+  getevent -qlc 1 >/dev/null 2>&1
+  end=$(( $(date +%s) + 20 ))
+  while [ "$(date +%s)" -lt "$end" ]; do
+    k=$(getevent -qlc 1 2>/dev/null | awk '/KEY_VOLUMEUP/ && /DOWN/ {print "UP"; exit} /KEY_VOLUMEDOWN/ && /DOWN/ {print "DOWN"; exit}')
+    case "$k" in
+      UP) return 0 ;;
+      DOWN) return 1 ;;
+    esac
+    sleep 0.1 2>/dev/null
+  done
+  return 2
+}
+
+# 安装时选择要开启的子模块：选项 1 全部开启，往下依次选择各子模块
+CFG=/data/adb/yxlan/modules.conf
+mkdir -p /data/adb/yxlan 2>/dev/null
+rm -f "$CFG" 2>/dev/null
+ui_print "- 选择要开启的子模块"
+ui_print "- 音量+ 是 / 音量- 否（20 秒无操作按 是）"
+ui_print "- [1] 全部开启？"
+vol_key
+case $? in
+  1)
+    idx=2
+    "$MODPATH/yxlan-ctl" list | while IFS='|' read -r key label; do
+      [ -n "$key" ] || continue
+      ui_print "- [$idx] 开启 $label？"
+      vol_key
+      if [ $? -eq 1 ]; then
+        printf '%s=0\n' "$key" >> "$CFG"
+      else
+        printf '%s=1\n' "$key" >> "$CFG"
+      fi
+      idx=$((idx + 1))
+    done
+    ;;
+  *)
+    ui_print "- 已选择全部开启"
+    "$MODPATH/yxlan-ctl" list | while IFS='|' read -r key label; do
+      [ -n "$key" ] && printf '%s=1\n' "$key" >> "$CFG"
+    done
+    ;;
+esac
 
 if [ -f "$BAK/config.conf" ] && [ -f "$MODPATH/shizuku/config.conf" ]; then
   cp -f "$BAK/config.conf" "$MODPATH/shizuku/config.conf" 2>/dev/null

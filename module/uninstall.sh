@@ -27,4 +27,5 @@ echo 0 > /sys/class/power_supply/usb/input_suspend 2>/dev/null
 echo 0 > /sys/class/power_supply/battery/input_suspend 2>/dev/null
 echo 0 > /sys/class/power_supply/usb/thermal_remove 2>/dev/null
 echo 1 > /sys/class/power_supply/battery/step_charging_enabled 2>/dev/null
+rm -f /data/adb/yxlan/modules.conf 2>/dev/null
 exit 0
